@@ -1,5 +1,7 @@
 # Univer Purchasing Workbench
 
+[![Application checks](https://github.com/shun00200/univer-purchasing-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/shun00200/univer-purchasing-workbench/actions/workflows/ci.yml)
+
 A local purchasing comparison app built with **Univer Sheets, Vite, Node.js and SQLite**. Compare supplier prices, lot sizes, delivery dates and shipping conditions, then save purchasing proposals and export confirmed proposals as CSV.
 
 Self-directed portfolio project with fictional products and suppliers. The UI is Japanese. This is a purchasing planning tool; stock balances and inventory movements are outside its scope.
@@ -39,6 +41,6 @@ Domain and HTTP API tests live here. **Eight browser E2E cases live in the separ
 - [Architecture](architecture.md)
 - [Japanese usage guide](docs/usage-ja.md)
 - [QA test cases and independently calculated expectations](https://github.com/shun00200/playwright-qa-automation/blob/main/specs/purchasing.md)
-- [GitHub Actions](.github/workflows/ci.yml)
+- [GitHub Actions](.github/workflows/ci.yml) and [pinned QA revision](qa-suite.json)
 
 Only reviewed source files are published. Databases, credentials, generated reports and local recordings are excluded. See [MIT license](LICENSE) and [dependency notices](THIRD_PARTY_NOTICES.md).

@@ -14,14 +14,61 @@ jobs:
   application:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      CI: 'true'
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Checkout current application
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          path: app
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22.22.3'
       - run: npm run check:public
+        working-directory: app
       - run: node tools/ci-task.mjs install
+        working-directory: app
       - run: node tools/ci-task.mjs unit
+        working-directory: app
       - run: node tools/ci-task.mjs build
+        working-directory: app
+      - name: Read pinned QA revision
+        id: qa
+        working-directory: app
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          const ref = JSON.parse(readFileSync('qa-suite.json', 'utf8'));
+          if (ref.repository !== 'shun00200/playwright-qa-automation' || !/^[a-f0-9]{40}$/.test(ref.commit)) throw new Error('Invalid QA reference');
+          appendFileSync(process.env.GITHUB_OUTPUT, `commit=${ref.commit}\n`);
+          NODE
+      - name: Checkout pinned QA suite
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: shun00200/playwright-qa-automation
+          ref: ${{ steps.qa.outputs.commit }}
+          path: qa
+          persist-credentials: false
+      - run: npm run check:public
+        working-directory: qa
+      - run: node tools/ci-task.mjs install
+        working-directory: qa
+      - run: node tools/ci-task.mjs unit
+        working-directory: qa
+      - run: npm run playwright:install -- --with-deps
+        working-directory: qa
+      - name: Test current application with eight browser cases
+        run: npm run test:e2e
+        working-directory: qa
+        env:
+          QA_TARGET_APP_DIR: ../app
+      - name: Upload allowlisted browser summary
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: app-e2e-summary
+          path: qa/artifacts/public/test-summary.json
+          if-no-files-found: ignore
+          retention-days: 7
+          include-hidden-files: false
