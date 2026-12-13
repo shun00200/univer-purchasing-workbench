@@ -1,0 +1,140 @@
+{
+  "suppliers": {
+    "瀬戸窯元商会": {
+      "shippingFee": 1200,
+      "freeThreshold": 30000,
+      "minOrder": 10000
+    },
+    "木工クラフト東濃": {
+      "shippingFee": 1500,
+      "freeThreshold": 25000,
+      "minOrder": 15000
+    },
+    "大阪ライフ雑貨卸": {
+      "shippingFee": 900,
+      "freeThreshold": 20000,
+      "minOrder": 8000
+    }
+  },
+  "items": [
+    {
+      "code": "ZK-104",
+      "name": "美濃焼 マグカップ 280ml（白釉）",
+      "requiredQty": 20,
+      "desiredDate": "2026-12-18",
+      "selectedSupplier": "瀬戸窯元商会",
+      "quotes": {
+        "瀬戸窯元商会": {
+          "unitPrice": 580,
+          "lot": 6,
+          "deliveryDate": "2026-12-16"
+        },
+        "大阪ライフ雑貨卸": {
+          "unitPrice": 610,
+          "lot": 4,
+          "deliveryDate": "2026-12-15"
+        }
+      }
+    },
+    {
+      "code": "ZK-118",
+      "name": "美濃焼 取り皿 16cm（藍十草）",
+      "requiredQty": 18,
+      "desiredDate": "2026-12-18",
+      "selectedSupplier": "瀬戸窯元商会",
+      "quotes": {
+        "瀬戸窯元商会": {
+          "unitPrice": 490,
+          "lot": 6,
+          "deliveryDate": "2026-12-16"
+        },
+        "大阪ライフ雑貨卸": {
+          "unitPrice": 470,
+          "lot": 10,
+          "deliveryDate": "2026-12-20"
+        }
+      }
+    },
+    {
+      "code": "WD-203",
+      "name": "栗の木 カトラリーセット（スプーン・フォーク）",
+      "requiredQty": 15,
+      "desiredDate": "2026-12-19",
+      "selectedSupplier": "木工クラフト東濃",
+      "quotes": {
+        "木工クラフト東濃": {
+          "unitPrice": 740,
+          "lot": 5,
+          "deliveryDate": "2026-12-17"
+        },
+        "大阪ライフ雑貨卸": {
+          "unitPrice": 790,
+          "lot": 5,
+          "deliveryDate": "2026-12-16"
+        },
+        "瀬戸窯元商会": {
+          "unitPrice": 820,
+          "lot": 5,
+          "deliveryDate": "2026-12-18"
+        }
+      }
+    },
+    {
+      "code": "WD-210",
+      "name": "ひのき サービングボード S",
+      "requiredQty": 8,
+      "desiredDate": "2026-12-20",
+      "selectedSupplier": "木工クラフト東濃",
+      "quotes": {
+        "木工クラフト東濃": {
+          "unitPrice": 1280,
+          "lot": 4,
+          "deliveryDate": "2026-12-18"
+        },
+        "大阪ライフ雑貨卸": {
+          "unitPrice": 1350,
+          "lot": 2,
+          "deliveryDate": "2026-12-17"
+        }
+      }
+    },
+    {
+      "code": "LN-305",
+      "name": "リネンキッチンクロス 45×65（生成り）",
+      "requiredQty": 24,
+      "desiredDate": "2026-12-17",
+      "selectedSupplier": "大阪ライフ雑貨卸",
+      "quotes": {
+        "大阪ライフ雑貨卸": {
+          "unitPrice": 420,
+          "lot": 6,
+          "deliveryDate": "2026-12-15"
+        },
+        "瀬戸窯元商会": {
+          "unitPrice": 460,
+          "lot": 12,
+          "deliveryDate": "2026-12-16"
+        }
+      }
+    },
+    {
+      "code": "PK-401",
+      "name": "クラフトギフトBOX（小・窓付き）",
+      "requiredQty": 30,
+      "desiredDate": "2026-12-18",
+      "selectedSupplier": "大阪ライフ雑貨卸",
+      "quotes": {
+        "大阪ライフ雑貨卸": {
+          "unitPrice": 180,
+          "lot": 10,
+          "deliveryDate": "2026-12-16"
+        },
+        "瀬戸窯元商会": {
+          "unitPrice": 195,
+          "lot": 20,
+          "deliveryDate": "2026-12-16"
+        }
+      }
+    }
+  ]
+}

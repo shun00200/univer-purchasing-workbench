@@ -1,0 +1,54 @@
+node_modules/
+dist/
+data/
+*.log
+
+# Credentials and machine-local settings (including nested directories).
+.env
+.env.*
+.npmrc
+.netrc
+.ssh/
+.aws/
+.auth/
+playwright/.auth/
+secrets/
+credentials/
+private/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+storage-state*.json
+storageState*.json
+
+# Databases, backups, and temporary files.
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.bak
+tmp/
+temp/
+.cache/
+.DS_Store
+
+# Generated test evidence can include local paths, requests, and application data.
+playwright-report/
+test-results/
+blob-report/
+coverage/
+artifacts/
+*.trace.zip
+trace.zip
+*.har
+*.webm
+
+# Personal editor settings and agent session state.
+.vscode/
+.idea/
+.codex/
