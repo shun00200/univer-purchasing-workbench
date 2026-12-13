@@ -103,6 +103,6 @@ npm start
 
 ## 構成と公開範囲
 
-[構成図](architecture.md)を参照。Univer・Node.js標準HTTP/SQLite・Viteを使う。商品と仕入先はすべて架空データ。
+[構成図](../architecture.md)を参照。Univer・Node.js標準HTTP/SQLite・Viteを使う。商品と仕入先はすべて架空データ。
 
-通常のDB、依存パッケージ、生成物、テスト記録はGit管理から除外する。公開コードはMITライセンス。依存ライブラリのライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照。
+通常のDB、依存パッケージ、生成物、テスト記録はGit管理から除外する。公開コードはMITライセンス。依存ライブラリのライセンスは [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) を参照。
