@@ -4,7 +4,9 @@
 
 A local purchasing comparison app built with **Univer Sheets, Vite, Node.js and SQLite**. Compare supplier prices, lot sizes, delivery dates and shipping conditions, then save purchasing proposals and export confirmed proposals as CSV.
 
-![Purchasing comparison in the Univer spreadsheet](docs/media/purchasing-comparison.jpg)
+![Purchasing plan with supplier conditions, a ROUND formula and calculated gross profit](docs/media/purchasing-plan.png)
+
+*Latest local UI preview, captured 2026-12-15 with fictional demo data. The public source currently uses the earlier navigation layout.*
 
 **Edit visually or automate from the terminal.** Use spreadsheet cells and formulas in the browser, or update the same purchasing data through the local HTTP API with `curl` and scripts.
 
@@ -35,11 +37,15 @@ Both paths save to the same SQLite database. Reload the browser after an API upd
 [Try a terminal update](docs/api.md) · [UI usage guide](docs/usage-ja.md)
 
 <details>
-<summary>Example: a SUM formula in the embedded spreadsheet</summary>
+<summary>Example: calculate estimated gross profit with ROUND</summary>
 
-![Univer formula input and its calculated result](docs/media/spreadsheet-formula.jpg)
+The screenshot above selects M2, showing its formula in the formula bar and the calculated result in the cell.
 
-`=SUM(K2:K7)` calculates the goods total, JPY 59,560, in the analysis area. Inputs and formulas can be saved and restored with the workspace.
+```excel
+=ROUND((L2-F2)*H2,0)
+```
+
+A selling price of JPY 1,000 (L2), purchase price of JPY 580 (F2), and order quantity of 24 (H2) produce estimated gross profit of **JPY 10,080**, rounded to whole yen. This assumes the entire order quantity is sold and excludes shipping. The six product rows use the same calculation. Inputs and formulas can be saved and restored with the workspace.
 
 </details>
 
